@@ -3,46 +3,65 @@
 {% block title %}{{ page_title }} | {{ settings.brand }}{% endblock %}
 
 {% block content %}
-  <section class="category-page">
-    <div class="category-heading">
-      <p class="eyebrow">{{ page_eyebrow }}</p>
-      <h1>{{ page_title }}</h1>
-      <p>{{ tourism_types|selectattr("id", "equalto", selected_type)|map(attribute="tagline")|first }}</p>
+  <section class="category-hero theme-{{ selected_type }}">
+    <div class="category-hero-bg" aria-hidden="true"></div>
+    <div class="category-hero-inner">
+      <p class="eyebrow reveal"><span class="pulse-dot"></span> {{ page_eyebrow }}</p>
+      <h1 class="cat-title">
+        <span class="line-mask"><span class="line">{{ page_title.split(' ')[0] }}</span></span>
+        <span class="line-mask"><span class="line accent"><em>{{ page_title.split(' ', 1)[1] if ' ' in page_title else '' }}</em></span></span>
+      </h1>
+      <p class="cat-tagline reveal">{{ tourism_types|selectattr("id", "equalto", selected_type)|map(attribute="tagline")|first }}</p>
     </div>
+    <div class="cat-hindi" aria-hidden="true">
+      {% if selected_type == 'weekend' %}सप्ताहांत{% elif selected_type == 'devotional' %}यात्रा{% elif selected_type == 'workcation' %}प्रवास{% else %}सफ़र{% endif %}
+    </div>
+  </section>
 
+  <section class="section-shell category-page">
     <div class="trip-grid">
       {% for card in cards %}
-        <article class="trip-card">
-          <a class="trip-image-slider" href="/tourism/{{ card.slug }}" aria-label="Open {{ card.title }}">
-            {% for image in card.images[:6] %}
-              <img src="{{ image.url }}" alt="{{ card.title }} image {{ loop.index }}" class="{{ 'active' if loop.first else '' }}">
-            {% endfor %}
+        <article class="trip-card reveal" data-tilt style="--d:{{ loop.index0 * 0.08 }}s">
+          <a class="trip-media" href="/tourism/{{ card.slug }}" aria-label="Open {{ card.title }}">
+            <div class="trip-image-slider">
+              {% for image in card.images[:6] %}
+                <img src="{{ image.url }}" alt="{{ card.title }} image {{ loop.index }}" loading="lazy" class="{{ 'active' if loop.first else '' }}">
+              {% endfor %}
+            </div>
+            {% if card.images|length > 1 %}
+              <div class="slider-dots">{% for image in card.images[:6] %}<i class="{{ 'on' if loop.first else '' }}"></i>{% endfor %}</div>
+            {% endif %}
+            {% if card.discount %}
+              <span class="trip-badge">-{{ card.discount }}%</span>
+            {% endif %}
           </a>
           <div class="trip-card-body">
-            <div class="trip-meta">
-              <span>{{ tourism_types|selectattr("id", "equalto", card.tourism_type)|map(attribute="display")|first }}</span>
-              {% if card.discount %}
-                <span>{{ card.discount }}% off</span>
-              {% endif %}
-            </div>
             <h3><a href="/tourism/{{ card.slug }}">{{ card.title }}</a></h3>
             <p>{{ card.card_description }}</p>
             <div class="price-row">
               {% if card.price|price_visible %}
-                <strong>Rs {{ card.price }}</strong>
                 {% set discounted = card.price|discounted_price(card.discount) %}
                 {% if discounted %}
-                  <span>After discount Rs {{ discounted }}</span>
+                  <strong>₹{{ discounted }}</strong>
+                  <s>₹{{ card.price }}</s>
+                {% else %}
+                  <strong>₹{{ card.price }}</strong>
                 {% endif %}
               {% else %}
-                <strong>Custom quote</strong>
-                <span>Price depends on days and choices</span>
+                <strong class="quote">Custom quote</strong>
               {% endif %}
+              <span class="go-link">Details <i>→</i></span>
             </div>
           </div>
         </article>
       {% else %}
-        <p class="empty-state">No trips available in this category yet.</p>
+        <div class="empty-state reveal">
+          <span class="empty-hindi" aria-hidden="true">जल्द आ रहा है</span>
+          <p>No trips in this category yet — new routes are being mapped.</p>
+          {% if settings.whatsapp_url %}
+            <a class="btn btn-primary" href="{{ whatsapp_link|default(settings.whatsapp_url) }}" target="_blank" rel="noopener">Ask for a custom plan <span class="btn-arrow">→</span></a>
+          {% endif %}
+        </div>
       {% endfor %}
     </div>
   </section>
