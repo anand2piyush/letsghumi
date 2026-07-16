@@ -1052,7 +1052,7 @@ body.menu-open .mobile-menu a { opacity: 1; transform: none; }
 .footer-giant span {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(4rem, 13.5vw, 15rem);
+  font-size: clamp(2.2rem, 13.5vw, 15rem);
   letter-spacing: 0.02em;
   background: linear-gradient(to bottom, rgba(245, 239, 227, 0.1), transparent 85%);
   -webkit-background-clip: text; background-clip: text;
@@ -1229,6 +1229,10 @@ textarea { resize: vertical; }
   .image-row { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
   .footer-actions .btn { width: 100%; max-width: 320px; }
+  /* keep the sun clear of the hero eyebrow text */
+  .hero-sun { top: 5%; right: -14%; opacity: 0.85; }
+  .hero-eyebrow { max-width: 300px; margin-left: auto; margin-right: auto; }
+  .hero-birds { top: 30%; }
 }
 
 /* ============================================================
