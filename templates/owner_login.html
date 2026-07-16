@@ -4,16 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Owner Login | LetsGhumi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
   </head>
   <body class="owner-body">
+    <div class="grain" aria-hidden="true"></div>
     <main class="login-panel">
       <a class="brand" href="/">
-        <span class="brand-mark">LG</span>
-        <span>LetsGhumi Owner</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 18L9 7l4 6 3-4 5 9H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17.5" cy="5.5" r="1.8" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-word">LetsGhumi</span>
       </a>
-      <h1>Owner login</h1>
-      <p>Use the hardcoded owner credentials to manage trips and Instagram links.</p>
+      <h1>Owner <em>login</em></h1>
+      <p>Manage trips, settings, and Instagram links.</p>
       {% if error %}
         <div class="form-error">{{ error }}</div>
       {% endif %}
@@ -26,8 +32,9 @@
           Password
           <input name="password" type="password" required autocomplete="current-password">
         </label>
-        <button class="button primary" type="submit">Login</button>
+        <button class="btn btn-primary btn-block" type="submit">Login <span class="btn-arrow">→</span></button>
       </form>
+      <a class="back-link" href="/">← Back to site</a>
     </main>
   </body>
 </html>

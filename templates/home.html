@@ -1,112 +1,181 @@
 {% extends "base.html" %}
 
-{% block title %}{{ settings.brand }} | Tourism Plans{% endblock %}
+{% block title %}{{ settings.brand }} | Trips that feel local{% endblock %}
 
 {% block content %}
-  <section class="hero">
-    <div class="hero-media" aria-hidden="true"></div>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-hero>
+    <div class="hero-sky" aria-hidden="true">
+      <div class="hero-stars"></div>
+      <div class="hero-sun" data-parallax="0.15"></div>
+      <svg class="hero-birds" viewBox="0 0 120 40" data-parallax="0.3" aria-hidden="true">
+        <path d="M10 20q5-6 10 0M18 14q4-5 8 0M30 24q5-6 10 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="cloud cloud-1" data-parallax="0.22"></div>
+      <div class="cloud cloud-2" data-parallax="0.35"></div>
+      <div class="cloud cloud-3" data-parallax="0.18"></div>
+    </div>
+
+    <!-- layered mountains -->
+    <svg class="mtn mtn-far" viewBox="0 0 1440 320" preserveAspectRatio="none" data-parallax="0.10" aria-hidden="true">
+      <path d="M0 320V190l140-90 120 70 150-110 160 100 130-60 170 95 140-75 150 85 130-55 150 90v80z"/>
+    </svg>
+    <svg class="mtn mtn-mid" viewBox="0 0 1440 320" preserveAspectRatio="none" data-parallax="0.22" aria-hidden="true">
+      <path d="M0 320V220l170-110 140 85 160-125 190 120 150-70 180 105 160-85 150 95 140-60v145z"/>
+    </svg>
+    <svg class="mtn mtn-near" viewBox="0 0 1440 320" preserveAspectRatio="none" data-parallax="0.4" aria-hidden="true">
+      <path d="M0 320V250l190-95 170 75 200-115 210 105 180-65 200 90 150-50 140 75v60z"/>
+    </svg>
+
     <div class="hero-content">
-      <p class="eyebrow">Travel planning for weekends, yatras, workations, and custom escapes</p>
-      <h1>Trips that feel local, calm, and easy to say yes to.</h1>
-      <p class="hero-copy">Choose a ready plan or build your own route with stays, transport, local guidance, and Instagram-ready trip memories handled in one place.</p>
-      <div class="hero-actions">
+      <p class="hero-eyebrow reveal"><span class="pulse-dot"></span> Weekend trails · Sacred yatras · Workcations · Custom routes</p>
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line">Ghumne</span></span>
+        <span class="line-mask"><span class="line accent"><em>chalein?</em></span></span>
+      </h1>
+      <p class="hero-copy reveal">Skip the 40-tab research spiral. A local plans your stays, routes,
+        temple timings and cafe stops — you just show up.</p>
+      <div class="hero-actions reveal">
         {% if settings.whatsapp_url %}
-          <a class="button primary" href="{{ whatsapp_link|default(settings.whatsapp_url) }}" target="_blank" rel="noopener">Connect on WhatsApp</a>
+          <a class="btn btn-primary btn-lg" href="{{ whatsapp_link|default(settings.whatsapp_url) }}" target="_blank" rel="noopener" data-magnetic>Plan my trip <span class="btn-arrow">→</span></a>
         {% endif %}
-        {% if settings.instagram_url %}
-          <a class="button secondary" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Connect on Instagram</a>
-        {% endif %}
+        <a class="btn btn-ghost btn-lg" href="#journeys" data-magnetic>Explore journeys ↓</a>
       </div>
+      <div class="hero-hindi" aria-hidden="true">घूमी</div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {% for i in range(2) %}
+      <span>Rishikesh</span><i>✦</i><span>Varanasi</span><i>✦</i><span>Manali</span><i>✦</i><span>Kedarnath</span><i>✦</i><span>Kasol</span><i>✦</i><span>Mussoorie</span><i>✦</i><span>Auli</span><i>✦</i><span>Haridwar</span><i>✦</i><span>Spiti</span><i>✦</i><span>Chopta</span><i>✦</i>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ============ JOURNEY INDEX ============ -->
+  <section class="journeys" id="journeys">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 — Pick your pace</p>
+      <h2 class="section-title">Four ways to <em>ghumo</em></h2>
+    </div>
+
+    <div class="journey-index" data-journey-index>
+      {% set journey_art = {
+        'weekend':   'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80',
+        'devotional':'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80',
+        'workcation':'https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=900&q=80',
+        'custom':    'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80'
+      } %}
+      {% for item in tourism_types %}
+        <a class="journey-row reveal" href="/{{ item.id }}" data-preview="{{ journey_art[item.id] }}" style="--d:{{ loop.index0 * 0.06 }}s">
+          <span class="journey-num">0{{ loop.index }}</span>
+          <span class="journey-name">
+            <strong>{{ item.display }}</strong>
+            <small>{{ item.tagline }}</small>
+          </span>
+          <span class="journey-tag">{{ item.name }}</span>
+          <span class="journey-arrow" aria-hidden="true">→</span>
+        </a>
+      {% endfor %}
+      <div class="journey-preview" aria-hidden="true"><img alt="" src=""></div>
     </div>
   </section>
 
-  <section class="type-band" aria-label="Tourism categories">
-    {% for item in tourism_types %}
-      <a class="type-card {{ 'selected' if selected_type == item.id else '' }}" href="/{{ item.id }}">
-        <span>{{ item.name }}</span>
-        <strong>{{ item.display }}</strong>
-        <small>{{ item.tagline }}</small>
-      </a>
-    {% endfor %}
-  </section>
-
+  <!-- ============ TRIPS ============ -->
   <section class="section-shell" id="trips">
-    <div class="section-heading">
-      <p class="eyebrow">{{ page_eyebrow|default("Explore trips") }}</p>
-      <h2>{{ page_title|default("Recommended LetsGhumi plans") }}</h2>
+    <div class="section-head reveal">
+      <p class="eyebrow">02 — {{ page_eyebrow|default("Explore trips") }}</p>
+      <h2 class="section-title">Hand-picked <em>plans</em></h2>
     </div>
 
     <div class="trip-grid">
       {% for card in cards %}
-        <article class="trip-card">
-          <a class="trip-image-slider" href="/tourism/{{ card.slug }}" aria-label="Open {{ card.title }}">
-            {% for image in card.images[:6] %}
-              <img src="{{ image.url }}" alt="{{ card.title }} image {{ loop.index }}" class="{{ 'active' if loop.first else '' }}">
-            {% endfor %}
+        <article class="trip-card reveal" data-tilt style="--d:{{ loop.index0 * 0.08 }}s">
+          <a class="trip-media" href="/tourism/{{ card.slug }}" aria-label="Open {{ card.title }}">
+            <div class="trip-image-slider">
+              {% for image in card.images[:6] %}
+                <img src="{{ image.url }}" alt="{{ card.title }} image {{ loop.index }}" loading="lazy" class="{{ 'active' if loop.first else '' }}">
+              {% endfor %}
+            </div>
+            {% if card.images|length > 1 %}
+              <div class="slider-dots">{% for image in card.images[:6] %}<i class="{{ 'on' if loop.first else '' }}"></i>{% endfor %}</div>
+            {% endif %}
+            {% if card.discount %}
+              <span class="trip-badge">-{{ card.discount }}%</span>
+            {% endif %}
+            <span class="trip-type-chip">{{ tourism_types|selectattr("id", "equalto", card.tourism_type)|map(attribute="display")|first }}</span>
           </a>
           <div class="trip-card-body">
-            <div class="trip-meta">
-              <span>{{ tourism_types|selectattr("id", "equalto", card.tourism_type)|map(attribute="display")|first }}</span>
-              {% if card.discount %}
-                <span>{{ card.discount }}% off</span>
-              {% endif %}
-            </div>
             <h3><a href="/tourism/{{ card.slug }}">{{ card.title }}</a></h3>
             <p>{{ card.card_description }}</p>
             <div class="price-row">
               {% if card.price|price_visible %}
-                <strong>Rs {{ card.price }}</strong>
                 {% set discounted = card.price|discounted_price(card.discount) %}
                 {% if discounted %}
-                  <span>After discount Rs {{ discounted }}</span>
+                  <strong>₹{{ discounted }}</strong>
+                  <s>₹{{ card.price }}</s>
+                {% else %}
+                  <strong>₹{{ card.price }}</strong>
                 {% endif %}
               {% else %}
-                <strong>Custom quote</strong>
-                <span>Price depends on days and choices</span>
+                <strong class="quote">Custom quote</strong>
               {% endif %}
+              <span class="go-link">Details <i>→</i></span>
             </div>
           </div>
         </article>
       {% else %}
-        <p class="empty-state">No trips available here yet.</p>
+        <p class="empty-state">No trips available here yet — the mountains are still waking up.</p>
       {% endfor %}
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="guide-card">
-      <img src="{{ guide_image }}" alt="{{ settings.guide_name or 'LetsGhumi guide' }}">
-      <div>
-        <span>Guide support</span>
-        <strong>{{ settings.guide_name or "Your Local Guide" }}</strong>
-        <p>{{ settings.guide_detail or "Add guide details from the owner page." }}</p>
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 — How it works</p>
+      <h2 class="section-title">Three steps, <em>zero stress</em></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step reveal" style="--d:0s">
+        <span class="how-num">१</span>
+        <h3>Say hi</h3>
+        <p>Message us on WhatsApp with a rough idea — dates, people, vibe. Even "kahin bhi chalo" works.</p>
+      </div>
+      <div class="how-step reveal" style="--d:.1s">
+        <span class="how-num">२</span>
+        <h3>Get a local plan</h3>
+        <p>Your guide builds the route — stays, transport, darshan timings, cafes worth the detour.</p>
+      </div>
+      <div class="how-step reveal" style="--d:.2s">
+        <span class="how-num">३</span>
+        <h3>Just show up</h3>
+        <p>Everything's coordinated on ground. You collect memories, we handle logistics.</p>
       </div>
     </div>
+  </section>
 
-    <!-- <div class="insta-footer">
-      <div class="footer-heading">
-        <span>Instagram posts</span>
-        {% if settings.instagram_url %}
-          <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Open profile</a>
-        {% endif %}
-      </div> -->
-      <!-- <div class="insta-strip embed-strip" data-auto-scroll data-instagram-embeds>
-        {% for link in settings.home_instagram_links[:50] %}
-          <article class="insta-embed-card">
-            <blockquote class="instagram-media" data-instgrm-permalink="{{ link }}" data-instgrm-version="14">
-              <a href="{{ link }}" target="_blank" rel="noopener">
-                <span>Post {{ loop.index }}</span>
-                <small>View this Instagram post</small>
-              </a>
-            </blockquote>
-          </article>
-        {% else %}
-          <a href="{{ settings.instagram_url or '#' }}">
-            <span>Add Instagram links</span>
-            <small>Use owner page to add up to 50 posts.</small>
-          </a>
-        {% endfor %}
-      </div> -->
+  <!-- ============ GUIDE ============ -->
+  <section class="guide-section">
+    <div class="guide-polaroid reveal" data-tilt>
+      <img src="{{ guide_image }}" alt="{{ settings.guide_name or 'LetsGhumi guide' }}">
+      <span class="polaroid-note">your guide ✦</span>
     </div>
-  </footer>
+    <div class="guide-text reveal">
+      <p class="eyebrow">04 — Meet your guide</p>
+      <h2 class="section-title">{{ settings.guide_name or "Your Local Guide" }}</h2>
+      <p class="guide-detail">{{ settings.guide_detail or "Friendly route planning, temple timing support, stay coordination, and local food recommendations." }}</p>
+      <div class="guide-stamps" aria-hidden="true">
+        <span class="stamp">स्थानीय ज्ञान</span>
+        <span class="stamp stamp-2">24×7 support</span>
+      </div>
+      {% if settings.whatsapp_url %}
+        <a class="btn btn-primary" href="{{ whatsapp_link|default(settings.whatsapp_url) }}" target="_blank" rel="noopener" data-magnetic>Talk to {{ (settings.guide_name or "the guide").split(' ')[0] }} <span class="btn-arrow">→</span></a>
+      {% endif %}
+    </div>
+  </section>
 {% endblock %}
